@@ -1,0 +1,568 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ticket RPBI ASECA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Roboto+Mono:wght@500&display=swap">
+<style>
+/* Layout: una columna en teléfono (captura → vista previa → historial); dos columnas en pantalla ancha */
+:root{
+  --navy:#0d1f3c; --lime:#95d619; --sky:#7dadd1; --rpbi:#c8102e;
+  --bg:#eef2f0; --surface:#ffffff; --fg:#13213a; --muted:#5b6878; --line:#d5dde3;
+  --field:#f8faf6; --accent:#0d1f3c; --accent-fg:#ffffff; --ok:#3f7d12; --warn:#b4540a; --bad:#b3261e;
+  --sans:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0a1424; --surface:#111e33; --fg:#e7edf3; --muted:#9aa8b8; --line:#24344d;
+  --field:#0d1a2e; --accent:#95d619; --accent-fg:#0d1f3c; --ok:#95d619; --warn:#f0a35c; --bad:#ff8a80; --rpbi:#ff6b7f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a1424; --surface:#111e33; --fg:#e7edf3; --muted:#9aa8b8; --line:#24344d;
+  --field:#0d1a2e; --accent:#95d619; --accent-fg:#0d1f3c; --ok:#95d619; --warn:#f0a35c; --bad:#ff8a80; --rpbi:#ff6b7f; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.45}
+.bar{background:#0d1f3c;color:#f8faf6;border-bottom:4px solid #c8102e;padding-block:14px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand b{font-size:20px;letter-spacing:.06em}
+.brand span{font-size:13px;color:#7dadd1}
+.bt{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:50%;background:#5b6878;flex:none}
+.dot.on{background:#95d619;box-shadow:0 0 0 3px rgba(149,214,25,.25)}
+.bt small{font-size:13px;color:#d5dde3}
+main{max-width:1100px;margin:0 auto;padding-block:18px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:18px;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start}
+@media (max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 12px;font-weight:600}
+h2.sub{margin-top:18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid .full{grid-column:1/-1}
+@media (max-width:460px){.grid{grid-template-columns:minmax(0,1fr)}}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);font-weight:500;min-width:0}
+input,select{font:inherit;font-size:16px;color:var(--fg);background:var(--field);border:1px solid var(--line);border-radius:7px;padding:9px 10px;width:100%;min-width:0}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--sky);outline-offset:1px}
+.up{text-transform:uppercase}
+.mini{font:inherit;font-size:13px;padding:6px 10px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;white-space:nowrap}
+.conts{display:flex;flex-direction:column;gap:8px}
+.cont{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:8px;align-items:center}
+.cont .n{font-family:var(--mono);font-size:13px;color:var(--muted);font-weight:600}
+.cont input{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.cont .rm{width:38px;height:40px;padding:0;font-size:18px;line-height:1}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.total span{font-size:13px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.total output{font-family:var(--mono);font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.msg{font-size:13px;min-height:1.2em;margin-top:8px}
+.msg.err{color:var(--bad)} .msg.ok{color:var(--ok)} .msg.warn{color:var(--warn)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{font:inherit;font-weight:600;font-size:15px;border-radius:8px;padding:11px 16px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);flex:1;min-width:180px}
+.btn.lime{background:#95d619;color:#0d1f3c;border-color:#95d619}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.side{display:flex;flex-direction:column;gap:18px;min-width:0}
+details.cfg{margin-bottom:14px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--field)}
+details.cfg[open] summary{margin-bottom:10px}
+details summary{cursor:pointer;font-size:13px;color:var(--muted);font-weight:600}
+.hint{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.ticket-wrap{display:flex;justify-content:center;background:var(--field);border-radius:8px;padding:16px 8px;overflow-x:auto}
+.ticket{width:300px;max-width:100%;flex:none;background:#fff;padding:0 0 10px;box-shadow:0 1px 0 rgba(0,0,0,.05),0 6px 18px rgba(13,31,60,.12);position:relative}
+.ticket::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:linear-gradient(-45deg,transparent 4px,#fff 0) 0 0/8px 6px,linear-gradient(45deg,transparent 4px,#fff 0) 0 0/8px 6px}
+.ticket canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.hist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.hist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.hist li:first-child{border-top:0}
+.hist .f{font-family:var(--mono);font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.hist .d{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.hist .k{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:13px;text-align:right}
+.hist button{margin-top:4px}
+.empty{color:var(--muted);font-size:14px}
+pre{font-family:var(--mono);font-size:11px;background:var(--field);border:1px solid var(--line);border-radius:7px;padding:10px;overflow-x:auto;max-height:220px;white-space:pre}
+.seg{display:inline-flex;border:1px solid #3a4d6c;border-radius:7px;overflow:hidden}
+.seg button{font:inherit;font-size:12px;padding:6px 10px;background:transparent;color:#d5dde3;border:0;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#7dadd1;color:#0d1f3c;font-weight:600}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  @page{size:48mm auto;margin:0}
+  html,body{background:#fff!important}
+  :root{padding:0!important}
+  .bar,form.panel,.side>section:not(:first-child),.side h2,.hint{display:none!important}
+  main{display:block;padding:0;max-width:none}
+  .side,.panel,.ticket-wrap{display:block;padding:0;margin:0;border:0;background:#fff;box-shadow:none}
+  .ticket{width:48mm;padding:0;box-shadow:none}
+  .ticket::after{display:none}
+  .ticket canvas{width:48mm}
+}
+</style>
+
+<header class="bar">
+  <div class="bar-in">
+    <div class="brand"><b>ASECA</b><span>Ticket de peso RPBI</span></div>
+    <div class="bt">
+      <span class="dot" id="btDot"></span>
+      <small id="btLabel">Impresora sin conectar</small>
+      <div class="seg" role="group" aria-label="Lenguaje de impresora">
+        <button type="button" id="langZPL" aria-pressed="true">ZPL</button>
+        <button type="button" id="langCPCL" aria-pressed="false">CPCL</button>
+      </div>
+      <button class="btn lime" type="button" id="btConnect">Bluetooth</button>
+      <button class="btn lime" type="button" id="comConnect">Puerto COM</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <form class="panel" id="f" autocomplete="off" novalidate>
+    <details class="cfg" id="cfgBox">
+      <summary>Encabezado y márgenes de impresión</summary>
+      <div class="grid">
+        <label class="full">Razón social<input id="hName" value="ASECA S.A DE C.V" readonly></label>
+        <label>Espacio para grapa (mm)<input id="mTop" inputmode="numeric" placeholder="14"></label>
+        <label>Margen izquierdo (puntos)<input id="mLeft" inputmode="numeric" placeholder="24"></label>
+        <label>Tamaño de letra (puntos)<input id="mFont" inputmode="numeric" placeholder="19"></label>
+        <label>Avance al final (mm)<input id="mBottom" inputmode="numeric" placeholder="12"></label>
+        <p class="full hint">8 puntos ≈ 1 mm. La grapa va en el espacio en blanco de arriba, antes de la razón social.</p>
+        <label class="full">URL de Apps Script (guardar en Google Sheets)<input id="gsUrl" placeholder="https://script.google.com/macros/s/…/exec"></label>
+        <label class="full">Clave de acceso<input id="gsKey" placeholder="La misma clave de Code.gs"></label>
+        <p class="full hint" id="gsState">Sin URL, los tickets se guardan solo en este teléfono.</p>
+      </div>
+    </details>
+
+    <h2>Datos del servicio</h2>
+    <div class="grid">
+      <label>Fecha<input type="date" id="fecha"></label>
+      <label>Placa<input id="placa" class="up" placeholder="Ej. 91AK7S"></label>
+      <label>Nombre del operador<input id="nombre" class="up" placeholder="Ej. Arturo Ortega"></label>
+      <label>Ruta<input id="ruta" class="up" placeholder="Ej. AN-1"></label>
+      <label class="full">Cliente<input id="cliente" class="up" placeholder="Ej. Luis Pasteur"></label>
+      <label class="full">Residuo<select id="residuo">
+        <option>PATOLOGICO</option><option>NO ANATOMICO</option><option>PUNZOCORTANTES</option><option>SANGRE</option><option>CULTIVOS Y CEPAS</option><option>QUIMICO</option>
+      </select></label>
+    </div>
+
+    <h2 class="sub">Contenedores</h2>
+    <div class="conts" id="conts"></div>
+    <div class="actions" style="margin-top:10px"><button type="button" class="mini" id="addCont">+ Agregar contenedor</button></div>
+    <div class="total"><span>Total (kg)</span><output id="total">0.00</output></div>
+
+    <div class="msg" id="msg" role="status"></div>
+    <div class="actions">
+      <button class="btn primary" type="submit" id="printBtn">Guardar e imprimir</button>
+      <button class="btn" type="button" id="saveOnly">Solo guardar</button>
+      <button class="btn" type="button" id="clearBtn">Nuevo ticket</button>
+    </div>
+    <div class="actions">
+      <button class="btn" type="button" id="winPrint">Guardar e imprimir con Windows</button>
+    </div>
+  </form>
+
+  <div class="side">
+    <section class="panel">
+      <h2>Vista previa · papel 2"</h2>
+      <div class="ticket-wrap"><div class="ticket"><canvas id="cv" aria-label="Vista previa del ticket"></canvas></div></div>
+      <p class="hint">Esto es exactamente lo que recibe la impresora.</p>
+    </section>
+    <section class="panel">
+      <h2>Historial</h2>
+      <ul class="hist" id="hist"></ul>
+      <div class="actions"><button class="btn" type="button" id="copyCsv">Copiar historial (CSV)</button></div>
+      <div class="msg" id="histMsg" role="status"></div>
+    </section>
+    <section class="panel">
+      <details>
+        <summary>Código que se envía a la impresora</summary>
+        <pre id="raw"></pre>
+        <div class="actions"><button class="btn" type="button" id="copyRaw">Copiar código</button></div>
+      </details>
+    </section>
+  </div>
+</main>
+<script>
+(function(){
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const store = {
+    get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+    set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  };
+  const FIELDS = ["fecha","placa","nombre","ruta","cliente","residuo"];
+  const CFG = ["mTop","mLeft","mFont","mBottom","gsUrl","gsKey"];
+  const ISSUER = "ASECA S.A DE C.V";
+  let lang = store.get("rpbi.lang","ZPL");
+  let lastRaw = "";
+
+  const pad = n => String(n).padStart(2,"0");
+  const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
+  const fmtDate = v => { if(!v) return ""; const [y,m,d] = v.split("-"); return `${parseInt(d,10)}/${parseInt(m,10)}/${y}`; };
+  const num = v => { const n = parseInt(String(v||"").replace(/[^\d]/g,""),10); return isNaN(n) ? null : n; };
+  const dec = v => { const s = String(v||"").replace(",",".").replace(/[^\d.]/g,""); const n = parseFloat(s); return isNaN(n) ? null : n; };
+  const clamp = (v,a,b) => Math.min(b, Math.max(a, v));
+  const ascii = s => String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^\x20-\x7E]/g,"");
+  const esc = s => String(s||"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+  // ---------- contenedores ----------
+  function addCont(val){
+    const box = $("conts"), i = box.children.length + 1;
+    const row = document.createElement("div"); row.className = "cont";
+    row.innerHTML = `<span class="n">CONTENEDOR ${i}</span><input inputmode="decimal" id="c${i}" placeholder="Peso kg" aria-label="Peso del contenedor ${i}"><button type="button" class="mini rm" aria-label="Quitar contenedor ${i}">×</button>`;
+    row.querySelector("input").value = val || "";
+    box.appendChild(row);
+  }
+  function renumber(){
+    [...$("conts").children].forEach((r,k) => {
+      r.querySelector(".n").textContent = `CONTENEDOR ${k+1}`;
+      const inp = r.querySelector("input"); inp.id = `c${k+1}`; inp.setAttribute("aria-label", `Peso del contenedor ${k+1}`);
+    });
+  }
+  function contValues(){ return [...$("conts").querySelectorAll("input")].map(i => i.value.trim()); }
+
+  function read(){
+    const t = {};
+    FIELDS.forEach(k => t[k] = $(k).value.trim());
+    ["placa","nombre","ruta","cliente"].forEach(k => t[k] = t[k].toUpperCase());
+    t.pesos = contValues().map(dec).filter(v => v != null);
+    t.total = t.pesos.reduce((a,b) => a + b, 0);
+    return t;
+  }
+
+  // ---------- renglones, igual al ticket original ----------
+  function lines(t){
+    const L = [];
+    L.push(ISSUER);
+    L.push(`FECHA: ${fmtDate(t.fecha)}`);
+    L.push("");
+    t.pesos.forEach((p,i) => { L.push(`CONTENEDOR:${i+1}`); L.push(`PESO: ${p.toFixed(1)}`); });
+    L.push("", "");
+    L.push(`TOTAL: ${t.total.toFixed(2)}`);
+    L.push("");
+    L.push(`NOMBRE: ${t.nombre}`);
+    L.push(`RUTA: ${t.ruta}`);
+    L.push(`CLIENTE: ${t.cliente}`);
+    L.push("", "");
+    L.push(`PLACA: ${t.placa}`);
+    L.push(`RESIDUO: ${t.residuo}`);
+    return L;
+  }
+
+  // ---------- dibujo del ticket (lo que se ve es lo que se imprime) ----------
+  const DOTS = 384;
+  const F_MONO = '"Roboto Mono", "DejaVu Sans Mono", Consolas, "Courier New", monospace';
+  function cfg(){
+    return {
+      top: clamp(num($("mTop").value) ?? 14, 0, 60) * 8,
+      left: clamp(num($("mLeft").value) ?? 24, 0, 120),
+      fs: clamp(num($("mFont").value) ?? 19, 12, 32),
+      bottom: clamp(num($("mBottom").value) ?? 12, 0, 60) * 8
+    };
+  }
+  function wrapChars(s, max){
+    if(s.length <= max) return [s];
+    const m = s.match(/^([A-Z]+:\s?)/); const ind = m ? " ".repeat(m[1].length) : "";
+    const out = []; let line = "";
+    s.split(" ").forEach(w => {
+      const test = line ? line + " " + w : w;
+      if(test.length > max && line){ out.push(line); line = ind + w; } else line = test;
+    });
+    if(line) out.push(line);
+    return out.flatMap(l => l.length > max ? l.match(new RegExp(`.{1,${max}}`, "g")) : [l]);
+  }
+  function draw(t, reprint){
+    const c = cfg(), cv = $("cv"), ctx = cv.getContext("2d");
+    const font = `500 ${c.fs}px ${F_MONO}`;
+    ctx.font = font;
+    const cw = ctx.measureText("M").width || c.fs * 0.6;
+    const maxChars = Math.max(10, Math.floor((DOTS - c.left - 8) / cw));
+    const lh = Math.round(c.fs * 1.32);
+    const rows = [];
+    if(reprint) rows.push("*** REIMPRESION ***");
+    lines(t).forEach(l => rows.push(...(l ? wrapChars(l, maxChars) : [""])));
+    const H = Math.ceil((c.top + rows.length * lh + c.bottom) / 8) * 8;
+    cv.width = DOTS; cv.height = H;
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, DOTS, H);
+    ctx.fillStyle = "#000"; ctx.textBaseline = "top"; ctx.font = font;
+    rows.forEach((r,i) => { if(r) ctx.fillText(r, c.left, c.top + i * lh); });
+
+    const img = ctx.getImageData(0, 0, DOTS, H).data;
+    const bpr = DOTS / 8, bits = new Uint8Array(bpr * H);
+    for(let y = 0; y < H; y++) for(let x = 0; x < DOTS; x++){
+      const i = (y * DOTS + x) * 4;
+      if(img[i]*0.3 + img[i+1]*0.59 + img[i+2]*0.11 < 150) bits[y*bpr + (x>>3)] |= 0x80 >> (x & 7);
+    }
+    const out = ctx.createImageData(DOTS, H);
+    for(let y = 0; y < H; y++) for(let x = 0; x < DOTS; x++){
+      const on = bits[y*bpr + (x>>3)] & (0x80 >> (x & 7)); const i = (y * DOTS + x) * 4;
+      out.data[i] = out.data[i+1] = out.data[i+2] = on ? 0 : 255; out.data[i+3] = 255;
+    }
+    ctx.putImageData(out, 0, 0);
+    return { bits, bpr, H };
+  }
+
+  const HEX = "0123456789ABCDEF";
+  function rowHex(bits, bpr, r){ let s = ""; for(let i = 0; i < bpr; i++){ const b = bits[r*bpr + i]; s += HEX[b >> 4] + HEX[b & 15]; } return s; }
+  function rle(s){
+    let o = "";
+    for(let i = 0; i < s.length; ){
+      let j = i; while(j < s.length && s[j] === s[i]) j++;
+      let n = j - i;
+      while(n > 0){
+        const k = Math.min(n, 419);
+        if(k === 1) o += s[i];
+        else o += (k >= 20 ? String.fromCharCode(102 + Math.floor(k / 20)) : "") + (k % 20 ? String.fromCharCode(70 + k % 20) : "") + s[i];
+        n -= k;
+      }
+      i = j;
+    }
+    return o;
+  }
+  function buildZPL(t, reprint){
+    const { bits, bpr, H } = draw(t, reprint);
+    let data = "", prev = null;
+    for(let r = 0; r < H; r++){
+      const hx = rowHex(bits, bpr, r);
+      if(hx === prev){ data += ":"; continue; }
+      prev = hx;
+      const trimmed = hx.replace(/0+$/, "");
+      data += trimmed.length ? rle(trimmed) + (trimmed.length < hx.length ? "," : "") : ",";
+    }
+    const total = bpr * H;
+    const sgd = `! U1 setvar "device.languages" "hybrid_xml_zpl"\r\n`;
+    return `${sgd}^XA^MNN^PW${DOTS}^LL${H}^LH0,0^FO0,0^GFA,${total},${total},${bpr},${data}^FS^XZ\n`;
+  }
+  function buildCPCL(t, reprint){
+    const { bits, bpr, H } = draw(t, reprint);
+    let hx = ""; for(let r = 0; r < H; r++) hx += rowHex(bits, bpr, r);
+    return `! 0 200 200 ${H} 1\r\nPAGE-WIDTH ${DOTS}\r\nEG ${bpr} ${H} 0 0 ${hx}\r\nPRINT\r\n`;
+  }
+  const build = (t, reprint) => lang === "CPCL" ? buildCPCL(t, reprint) : buildZPL(t, reprint);
+
+  // ---------- Bluetooth (BLE, servicio de datos Zebra Link-OS) ----------
+  const ZSVC = "38eb4a80-c570-11e3-9507-0002a5d5c51b";
+  const ZWRITE = "38eb4a82-c570-11e3-9507-0002a5d5c51b";
+  let dev = null, chr = null, chunk = 180;
+  function setBT(on, text){ $("btDot").classList.toggle("on", on); $("btLabel").textContent = text; }
+  async function connect(){
+    if(!("bluetooth" in navigator)){ say("Este navegador no permite Bluetooth. Abre la página en Chrome de Android.", "err"); return false; }
+    try{
+      if(!dev){
+        dev = await navigator.bluetooth.requestDevice({ acceptAllDevices:true, optionalServices:[ZSVC] });
+        dev.addEventListener("gattserverdisconnected", () => { chr = null; setBT(false, "Impresora desconectada"); });
+      }
+      setBT(false, "Conectando…");
+      const srv = await dev.gatt.connect();
+      const svc = await srv.getPrimaryService(ZSVC);
+      chr = await svc.getCharacteristic(ZWRITE);
+      mode = "bt";
+      setBT(true, dev.name || "Zebra conectada");
+      say("Impresora conectada.", "ok");
+      return true;
+    }catch(e){
+      chr = null;
+      const m = String(e && e.message || e);
+      if(/cancel/i.test(m)) say("No se eligió ninguna impresora.", "warn");
+      else if(/permission|policy|disallowed|not allowed|SecurityError/i.test(m)) say("Bluetooth está bloqueado en esta vista. Abre la página desde su enlace propio en Chrome de Android.", "err");
+      else if(/service/i.test(m)) say("Ese equipo no aceptó la conexión de impresión. Revisa que sea la Zebra y que tenga Bluetooth encendido.", "err");
+      else say("No se pudo conectar: " + m, "err");
+      setBT(false, "Impresora sin conectar");
+      return false;
+    }
+  }
+  // ---------- Puerto COM (Zebra emparejada en Windows → "Puerto serie estándar a través de Bluetooth") ----------
+  let port = null, mode = "bt";
+  async function connectCOM(){
+    if(!("serial" in navigator)){ say("Este navegador no permite puertos COM. Abre el archivo en Chrome o Edge de la computadora.", "err"); return false; }
+    try{
+      if(port){ try{ await port.close(); }catch(e){} }
+      port = await navigator.serial.requestPort();
+      await port.open({ baudRate:115200 });
+      mode = "com";
+      setBT(true, "Zebra por puerto COM");
+      say("Impresora conectada por puerto COM.", "ok");
+      return true;
+    }catch(e){
+      port = null;
+      const m = String(e && e.message || e);
+      if(/no port selected|cancel/i.test(m)) say("No se eligió ningún puerto.", "warn");
+      else if(/permission|policy|disallowed|not allowed|SecurityError/i.test(m)) say("Los puertos COM están bloqueados en esta vista. Abre el archivo descargado directamente en Chrome o Edge.", "err");
+      else if(/open|busy|in use/i.test(m)) say("El puerto está ocupado. Cierra otros programas que usen la impresora (por ejemplo Zebra Setup Utilities) e intenta de nuevo.", "err");
+      else say("No se pudo abrir el puerto: " + m, "err");
+      setBT(false, "Impresora sin conectar");
+      return false;
+    }
+  }
+  async function sendCOM(text){
+    if(!port && !(await connectCOM())) return false;
+    try{
+      const w = port.writable.getWriter();
+      await w.write(new TextEncoder().encode(text));
+      w.releaseLock();
+      return true;
+    }catch(e){
+      say("No se pudo enviar al puerto COM. Revisa que la impresora esté encendida y cerca de la computadora.", "err");
+      try{ await port.close(); }catch(x){} port = null; setBT(false, "Impresora sin conectar");
+      return false;
+    }
+  }
+
+  async function send(text){
+    if(mode === "com") return sendCOM(text);
+    if(!chr && !(await connect())) return false;
+    const bytes = new TextEncoder().encode(text);
+    for(let i = 0; i < bytes.length; ){
+      const part = bytes.slice(i, i + chunk);
+      try{
+        if(chr.writeValueWithResponse) await chr.writeValueWithResponse(part); else await chr.writeValue(part);
+        i += part.length;
+      }catch(e){
+        if(chunk > 20){ chunk = 20; continue; }
+        say("Se cortó la impresión. Revisa papel y batería e intenta de nuevo.", "err"); return false;
+      }
+    }
+    return true;
+  }
+
+  // ---------- historial: Google Sheets (vía Apps Script) o, sin URL, en este teléfono ----------
+  let cache = [];
+  const remote = () => /^https:\/\/script\.google(usercontent)?\.com\//.test($("gsUrl").value.trim());
+  async function api(payload){
+    const r = await fetch($("gsUrl").value.trim(), { method:"POST", body: JSON.stringify(Object.assign({ clave: $("gsKey").value.trim() }, payload)) });
+    let j; try{ j = await r.json(); }catch(e){ throw new Error("Apps Script no respondió. Revisa la URL y que la implementación tenga acceso para \"Cualquier usuario\"."); }
+    if(!j.ok) throw new Error(j.error || "Error en Apps Script.");
+    return j.data;
+  }
+  function renderHist(){
+    const ul = $("hist");
+    if(!cache.length){ ul.innerHTML = `<li class="empty">Aún no hay tickets. Al guardar uno aparecerá aquí para reimprimirlo.</li>`; return; }
+    ul.innerHTML = cache.slice(0,30).map((t,i) => `<li><div><div class="f">${esc(t.cliente||"Sin cliente")}</div><div class="d">${esc(fmtDate(t.fecha))} · ${esc(t.ruta||"")} · ${esc(t.residuo||"")} · ${t.pesos.length} cont.</div></div><div><div class="k">${Number(t.total).toFixed(2)} kg</div><button type="button" class="mini" data-re="${i}">Reimprimir</button></div></li>`).join("");
+  }
+  async function loadHist(){
+    const st = $("gsState");
+    if(!remote()){
+      cache = store.get("rpbi.hist", []); renderHist();
+      st.textContent = "Sin URL, los tickets se guardan solo en este teléfono."; return;
+    }
+    st.textContent = "Conectando con Google Sheets…";
+    try{
+      cache = await api({ accion:"listar", limite:30 }); renderHist();
+      st.textContent = "Conectado: los tickets se guardan en Google Sheets.";
+    }catch(e){ st.textContent = e.message; $("hist").innerHTML = `<li class="empty">No se pudo leer el historial.</li>`; }
+  }
+  function csv(){
+    const q = v => `"${String(v==null?"":v).replace(/"/g,'""')}"`;
+    const rows = [["fecha","placa","nombre","ruta","cliente","residuo","contenedores","pesos","total","reimpresiones"].join(",")];
+    cache.forEach(t => rows.push([t.fecha,t.placa,t.nombre,t.ruta,t.cliente,t.residuo,t.pesos.length,t.pesos.map(p=>Number(p).toFixed(1)).join(" | "),Number(t.total).toFixed(2),t.reimpresiones||0].map(q).join(",")));
+    return rows.join("\n");
+  }
+
+  function say(t, cls, el){ const m = el || $("msg"); m.textContent = t; m.className = "msg " + (cls||""); }
+  function validate(t){
+    if(!t.fecha) return "Captura la fecha.";
+    if(!t.pesos.length) return "Captura el peso de al menos un contenedor.";
+    if(contValues().some(v => v && dec(v) == null)) return "Hay un peso que no es número.";
+    if(t.pesos.some(p => p <= 0)) return "Los pesos deben ser mayores que cero.";
+    if(!t.placa) return "Captura la placa.";
+    if(!t.cliente) return "Captura el cliente.";
+    return "";
+  }
+  function refresh(){
+    const t = read();
+    $("total").textContent = t.total.toFixed(2);
+    lastRaw = build(t, false);
+    $("raw").textContent = lastRaw.length > 1500 ? lastRaw.slice(0, 1500) + `\n… (${lastRaw.length.toLocaleString("es-MX")} caracteres en total)` : lastRaw;
+    const d = {}; FIELDS.forEach(k => d[k] = $(k).value); d.conts = contValues(); store.set("rpbi.draft", d);
+    const c = {}; CFG.forEach(k => c[k] = $(k).value); store.set("rpbi.cfg", c);
+  }
+  function newTicket(keep){
+    const k = keep ? { fecha:$("fecha").value, placa:$("placa").value, nombre:$("nombre").value, ruta:$("ruta").value } : {};
+    FIELDS.forEach(f => { $(f).value = ""; });
+    $("residuo").selectedIndex = 0;
+    Object.entries(k).forEach(([f,v]) => { $(f).value = v; });
+    if(!$("fecha").value) $("fecha").value = today();
+    $("conts").innerHTML = ""; addCont(); addCont(); addCont();
+    refresh();
+  }
+  async function save(t){
+    t.reimpresiones = 0;
+    if(remote()){
+      try{ t.id = await api({ accion:"guardar", ticket:{ fecha:t.fecha, placa:t.placa, nombre:t.nombre, ruta:t.ruta, cliente:t.cliente, residuo:t.residuo, pesos:t.pesos } }); }
+      catch(e){ say("Se imprimió, pero no se guardó en Sheets: " + e.message, "warn"); }
+    }
+    t.id = t.id || ("L" + Date.now());
+    cache.unshift(t);
+    if(!remote()) store.set("rpbi.hist", cache.slice(0,500));
+    renderHist();
+    return true;
+  }
+  async function doSave(print){
+    const t = read(); const err = validate(t);
+    if(err){ say(err, "err"); return; }
+    if(print){
+      $("printBtn").disabled = true; say("Imprimiendo…");
+      const ok = await send(build(t, false));
+      $("printBtn").disabled = false;
+      if(!ok) return;
+      say("Guardando…");
+      await save(t);
+      if(!/no se guard/.test($("msg").textContent)) say(`Ticket de ${t.cliente} impreso y guardado.`, "ok");
+    }else{ say("Guardando…"); await save(t); if(!/no se guard/.test($("msg").textContent)) say(`Ticket de ${t.cliente} guardado sin imprimir.`, "ok"); }
+    newTicket(true);
+  }
+
+  $("f").addEventListener("input", refresh);
+  $("f").addEventListener("change", refresh);
+  $("f").addEventListener("submit", e => { e.preventDefault(); doSave(true); });
+  $("saveOnly").addEventListener("click", () => doSave(false));
+  $("clearBtn").addEventListener("click", () => { newTicket(false); say(""); });
+  $("addCont").addEventListener("click", () => { addCont(); refresh(); $("conts").lastElementChild.querySelector("input").focus(); });
+  $("conts").addEventListener("click", e => {
+    const b = e.target.closest(".rm"); if(!b) return;
+    if($("conts").children.length === 1){ b.previousElementSibling.value = ""; } else { b.parentElement.remove(); renumber(); }
+    refresh();
+  });
+  $("conts").addEventListener("blur", e => {
+    if(e.target.tagName !== "INPUT") return;
+    const n = dec(e.target.value); if(n != null) e.target.value = n.toFixed(1); refresh();
+  }, true);
+  $("btConnect").addEventListener("click", () => { mode = "bt"; connect(); });
+  $("comConnect").addEventListener("click", connectCOM);
+  $("winPrint").addEventListener("click", () => {
+    const t = read(); const err = validate(t);
+    if(err){ say(err, "err"); return; }
+    draw(t, false); save(t);
+    say(`Ticket guardado. En el diálogo elige la impresora ZDesigner y papel de 2".`, "ok");
+    try{ window.print(); }catch(e){}
+    setTimeout(() => newTicket(true), 500);
+  });
+  function setLang(l){ lang = l; store.set("rpbi.lang", l); $("langZPL").setAttribute("aria-pressed", l==="ZPL"); $("langCPCL").setAttribute("aria-pressed", l==="CPCL"); refresh(); }
+  $("langZPL").addEventListener("click", () => setLang("ZPL"));
+  $("langCPCL").addEventListener("click", () => setLang("CPCL"));
+  $("hist").addEventListener("click", async e => {
+    const b = e.target.closest("[data-re]"); if(!b) return;
+    const t = cache[+b.dataset.re]; if(!t) return;
+    draw(t, true);
+    say("Reimprimiendo…", "", $("histMsg"));
+    if(await send(build(t, true))){ t.reimpresiones = (t.reimpresiones||0) + 1;
+      if(remote()) api({ accion:"reimpresion", id:t.id }).catch(()=>{}); else store.set("rpbi.hist", cache.slice(0,500));
+      say("Reimpreso con la leyenda REIMPRESION.", "ok", $("histMsg")); }
+    else say("No se pudo reimprimir.", "err", $("histMsg"));
+    setTimeout(refresh, 1500);
+  });
+  async function copy(text, el){
+    try{ await navigator.clipboard.writeText(text); say("Copiado al portapapeles.", "ok", el); }
+    catch(e){ say("No se pudo copiar automáticamente.", "warn", el); }
+  }
+  $("copyCsv").addEventListener("click", () => copy(csv(), $("histMsg")));
+  $("copyRaw").addEventListener("click", () => copy(lastRaw, $("histMsg")));
+
+  const c = store.get("rpbi.cfg", null); if(c) CFG.forEach(k => { if(c[k]) $(k).value = c[k]; });
+  newTicket(false);
+  const d = store.get("rpbi.draft", null);
+  if(d){
+    FIELDS.forEach(k => { if(d[k]) $(k).value = d[k]; });
+    if(Array.isArray(d.conts) && d.conts.some(Boolean)){ $("conts").innerHTML = ""; d.conts.forEach(v => addCont(v)); }
+  }
+  setLang(lang);
+  loadHist();
+  ["gsUrl","gsKey"].forEach(k => $(k).addEventListener("change", loadHist));
+  try{ document.fonts.load(`500 19px ${F_MONO}`).then(refresh, refresh); }catch(e){}
+  if(!("bluetooth" in navigator)) setBT(false, "Bluetooth no disponible aquí");
+})();
+</script>
